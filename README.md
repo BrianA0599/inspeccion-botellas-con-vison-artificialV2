@@ -4,6 +4,12 @@ Aplicación de Windows que inspecciona botellas con cámara y un modelo YOLO26s.
 
 La versión ESP32 controla la banda, los LED y la alarma. No acciona un pistón ni realiza descarte físico. La cámara puede utilizarse sin conectar un controlador.
 
+## Diagrama de conexiones
+
+![Conexiones del ESP32, TB6600, motor e indicadores](diagrama_conexiones.svg)
+
+El diagrama es orientativo; comprueba los pines y las especificaciones de tus componentes antes de conectar las fuentes.
+
 ## Preparación en Windows
 
 Para instrucciones completas, incluso si no tienes Git ni experiencia con Python, consulta [Instalación y pruebas](GUIA_INSTALACION_WINDOWS.md). La configuración del ESP32 se explica en [ESP32 por Wi-Fi](GUIA_ESP32_WIFI.md).
@@ -43,15 +49,13 @@ El modelo entrenado `pesos/yolo26s.pt` es necesario para detectar botellas. La e
 
 ## Archivos principales
 
-| Archivo o carpeta | Función |
-|---|---|
-| `main.py`, `modelo.py`, `vista.py`, `controlador.py` | Aplicación MVC |
-| `transporte_wifi.py` | Comunicación TCP |
-| `pesos/yolo26s.pt` | Modelo entrenado |
-| `esp32_banda/` | Sketch y ejemplo de configuración del ESP32 |
-| `prueba_indicadores_wifi.py` | Prueba de LED y zumbador por Wi-Fi |
-| `simulacion_arduino/` | Prototipo previo con Arduino Uno |
+| Archivo o carpeta                                    | Función                                     |
+| ---------------------------------------------------- | ------------------------------------------- |
+| `main.py`, `modelo.py`, `vista.py`, `controlador.py` | Aplicación MVC                              |
+| `transporte_wifi.py`                                 | Comunicación TCP                            |
+| `pesos/yolo26s.pt`                                   | Modelo entrenado                            |
+| `esp32_banda/`                                       | Sketch y ejemplo de configuración del ESP32 |
+| `prueba_indicadores_wifi.py`                         | Prueba de LED y zumbador por Wi-Fi          |
+| `simulacion_arduino/`                                | Prototipo previo con Arduino Uno            |
 
 La aplicación envía `INICIO`, `INICIAR_BANDA`, `PARO_BANDA`, `BOTELLA_OK`, `BOTELLA_MAL`, `PARO_GENERAL` y, por Wi-Fi, `LATIDO`. El ESP32 no confirma ejecución: la conexión o un comando enviado no garantizan que la banda se haya detenido. El paro por software no sustituye un corte físico independiente.
-
-No subas `esp32_banda/wifi_config.h`, capturas, datasets o entornos virtuales. El archivo `.gitignore` los excluye; comprueba también el contenido antes de compartir un ZIP.

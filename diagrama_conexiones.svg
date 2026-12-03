@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de conexiones: ESP32 y driver TB6600</title>
+  <desc id="desc">Conexiones del ESP32 con un driver de motor a pasos, indicadores, zumbador y fuentes separadas.</desc>
+  <style>
+    .bg{fill:#f4f7fb}.box{fill:white;stroke:#c6d1df;stroke-width:2}.chip{fill:#eef4fc;stroke:#627f9e;stroke-width:2}.head{font:700 30px Arial,sans-serif;fill:#192c44}.sub{font:18px Arial,sans-serif;fill:#52657c}.label{font:700 23px Arial,sans-serif;fill:#223a57}.txt{font:18px Arial,sans-serif;fill:#243952}.small{font:16px Arial,sans-serif;fill:#43566c}.pin{font:700 18px monospace;fill:#20354f}.blue{stroke:#2277c5}.purple{stroke:#8756b3}.black{stroke:#283748}.red{stroke:#d14a4a}.green{stroke:#279966}.orange{stroke:#d58a28}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.terminal{fill:#fff;stroke:#344f6b;stroke-width:2}.warn{fill:#fff7e6;stroke:#e7bc65;stroke-width:2}
+  </style>
+  <rect class="bg" width="1500" height="1120"/>
+  <text class="head" x="52" y="57">Conexiones del sistema de inspección</text>
+  <text class="sub" x="52" y="88">ESP32 · TB6600 · NEMA 17 · indicadores — esquema de conexión, no representación física de pines</text>
+
+  <rect class="box" x="45" y="125" width="675" height="570" rx="16"/>
+  <text class="label" x="70" y="164">Control y alimentación del ESP32</text>
+  <rect class="chip" x="260" y="210" width="230" height="440" rx="14"/>
+  <text class="label" x="331" y="249">ESP32</text>
+  <text class="small" x="290" y="277">Verificar nombres en la placa</text>
+  <text class="pin" x="277" y="332">5V / VIN</text><circle class="terminal" cx="260" cy="326" r="6"/>
+  <text class="pin" x="277" y="382">GND</text><circle class="terminal" cx="260" cy="376" r="6"/>
+  <text class="pin" x="387" y="332">GPIO25</text><circle class="terminal" cx="490" cy="326" r="6"/>
+  <text class="pin" x="387" y="382">GPIO26</text><circle class="terminal" cx="490" cy="376" r="6"/>
+  <text class="pin" x="408" y="432">GND</text><circle class="terminal" cx="490" cy="426" r="6"/>
+  <text class="pin" x="387" y="510">GPIO18</text><circle class="terminal" cx="490" cy="504" r="6"/>
+  <text class="pin" x="387" y="560">GPIO19</text><circle class="terminal" cx="490" cy="554" r="6"/>
+  <text class="pin" x="387" y="610">GPIO23</text><circle class="terminal" cx="490" cy="604" r="6"/>
+  <rect class="box" x="70" y="295" width="140" height="125" rx="10"/>
+  <text class="txt" x="90" y="326">Fuente 5 V</text><text class="small" x="90" y="350">regulada</text>
+  <text class="pin" x="93" y="377">+</text><text class="pin" x="164" y="405">−</text>
+  <path class="wire red" d="M 210 326 H 260"/><path class="wire black" d="M 210 376 H 260"/>
+  <text class="small" x="72" y="470">Utilizar una sola fuente</text><text class="small" x="72" y="493">para el ESP32 a la vez.</text>
+
+  <rect class="box" x="780" y="125" width="675" height="570" rx="16"/>
+  <text class="label" x="805" y="164">Driver y motor</text>
+  <rect class="chip" x="905" y="210" width="265" height="440" rx="14"/>
+  <text class="label" x="997" y="249">TB6600</text>
+  <text class="pin" x="922" y="306">PUL+</text><circle class="terminal" cx="905" cy="300" r="6"/>
+  <text class="pin" x="922" y="356">DIR+</text><circle class="terminal" cx="905" cy="350" r="6"/>
+  <text class="pin" x="922" y="406">PUL−</text><circle class="terminal" cx="905" cy="400" r="6"/>
+  <text class="pin" x="922" y="456">DIR−</text><circle class="terminal" cx="905" cy="450" r="6"/>
+  <text class="pin" x="922" y="512">ENA+ / ENA−</text>
+  <text class="small" x="922" y="537">Sin conectar; verificar función</text>
+  <text class="pin" x="1094" y="594">VCC</text><circle class="terminal" cx="1170" cy="588" r="6"/>
+  <text class="pin" x="1094" y="630">GND</text><circle class="terminal" cx="1170" cy="624" r="6"/>
+  <text class="pin" x="1092" y="315">A+ A−</text><circle class="terminal" cx="1170" cy="310" r="6"/>
+  <text class="pin" x="1092" y="385">B+ B−</text><circle class="terminal" cx="1170" cy="380" r="6"/>
+  <rect class="box" x="1240" y="270" width="175" height="150" rx="10"/>
+  <text class="txt" x="1262" y="305">Motor NEMA 17</text><text class="small" x="1262" y="337">Bobina A</text><text class="small" x="1262" y="380">Bobina B</text>
+  <path class="wire blue" d="M1170 310 H1240"/><path class="wire purple" d="M1170 380 H1240"/>
+  <rect class="box" x="1225" y="500" width="190" height="125" rx="10"/>
+  <text class="txt" x="1245" y="532">Fuente 12 V / 2 A</text><text class="small" x="1245" y="560">+ → VCC</text><text class="small" x="1245" y="588">− → GND</text>
+  <path class="wire red" d="M1225 553 H1192 V588 H1170"/><path class="wire black" d="M1225 588 H1205 V624 H1170"/>
+  <text class="small" x="805" y="675">Fuente de 12 V solo al driver. Identifica los dos pares de bobinas.</text>
+
+  <path class="wire blue" d="M490 326 H560 V300 H905"/>
+  <path class="wire purple" d="M490 376 H600 V350 H905"/>
+  <path class="wire black" d="M490 426 H660 V400 H905"/>
+  <path class="wire black" d="M660 400 V450 H905"/>
+  <circle cx="660" cy="400" r="6" fill="#283748"/>
+
+  <rect class="box" x="45" y="725" width="1410" height="210" rx="16"/>
+  <text class="label" x="70" y="765">Indicadores conectados al ESP32</text>
+  <rect x="70" y="790" width="420" height="100" rx="10" fill="#effaf4" stroke="#a6d4b9"/>
+  <text class="txt" x="90" y="825">GPIO18 → resistencia 330 Ω</text><text class="txt" x="90" y="855">→ ánodo LED verde → cátodo → GND</text>
+  <rect x="510" y="790" width="420" height="100" rx="10" fill="#fff2f1" stroke="#e4b4b0"/>
+  <text class="txt" x="530" y="825">GPIO19 → resistencia 330 Ω</text><text class="txt" x="530" y="855">→ ánodo LED rojo → cátodo → GND</text>
+  <rect x="950" y="790" width="475" height="100" rx="10" fill="#f6f1fc" stroke="#c8b3dc"/>
+  <text class="txt" x="970" y="825">GPIO23 → zumbador pasivo → GND*</text><text class="small" x="970" y="855">*Si sus valores son aptos para el GPIO.</text>
+
+  <rect class="warn" x="45" y="960" width="1410" height="120" rx="14"/>
+  <text class="txt" x="70" y="992">Antes de energizar: confirma polaridad, bobinas, corriente y especificaciones del driver.</text>
+  <text class="small" x="70" y="1020">Ajuste inicial indicado en la tabla del driver: SW4–SW6 ON (0,5 A / 0,7 A pico). Cambiar DIP con la fuente apagada.</text>
+  <text class="small" x="70" y="1048">Prueba sin carga y con corte físico accesible. El paro por Wi-Fi no confirma que el motor esté detenido.</text>
+</svg>
