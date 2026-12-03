@@ -1,0 +1,30 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+venv_*/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos de ejecución y entrenamiento
+capturas/
+comparaciones/
+pruebas/
+runs/
+datasetV*/
+*.cache
+
+# Archivos locales de editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+esp32_banda/wifi_config.h
+
+# El modelo pesos/yolo26s.pt es necesario para la aplicación y sí se comparte.

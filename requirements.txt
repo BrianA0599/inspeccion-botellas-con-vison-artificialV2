@@ -1,0 +1,11 @@
+# Dependencias directas de la GUI de Windows.
+# Para NVIDIA CUDA, instala primero torch y torchvision desde el índice CUDA
+# indicado en la guía de instalación. Para CPU, usa el índice CPU de PyTorch.
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.216
+customtkinter==6.0.0
+opencv-python==5.1.0.95
+Pillow==13.0.0
+pyserial==3.5
+pygrabber==0.2
